@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Каталог автомобилей — PLG TRUST AUTO</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%232B2B2B'/><text x='4' y='22' font-size='16' font-weight='900' fill='%23D4AF37' font-family='sans-serif'>P</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-page="catalog">
+
+<!-- ======================================================
+     HEADER
+====================================================== -->
+<header class="header" id="header">
+  <div class="container">
+    <div class="header-inner">
+      <a href="index.html" class="logo">
+        <img src="images/logo.png" alt="PLG TRUST AUTO" />
+      </a>
+      <nav class="header-nav">
+        <a href="index.html" class="nav-link">Главная</a>
+        <a href="catalog.html" class="nav-link nav-link--catalog active">
+          <i class="fa-solid fa-car-side"></i> Каталог
+        </a>
+        <a href="index.html#contacts" class="nav-link">Контакты</a>
+      </nav>
+      <a href="tel:+79940115120" class="header-phone">
+        <i class="fa-solid fa-phone"></i>
+        <span>8 (994) 011-51-20</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- ======================================================
+     HERO КАТАЛОГА
+====================================================== -->
+<section class="page-hero">
+  <div class="container">
+    <span class="label">Автомобили в наличии</span>
+    <h1 class="page-title">Выкупленные авто<br/><span>с аукциона</span></h1>
+    <p class="page-sub">Реальные автомобили с проверенной историей — цены без наценки посредников</p>
+  </div>
+</section>
+
+<!-- ======================================================
+     ФИЛЬТРЫ
+     ================================================
+     Фильтры работают без перезагрузки страницы.
+     Данные по топливу и годам заполняются автоматически
+     из Google Таблицы.
+====================================================== -->
+<section class="filters-section">
+  <div class="container">
+    <div class="filters-inner">
+
+      <!--
+        ══ ФИЛЬТРЫ КАТАЛОГА ════════════════════════════════════
+        Все значения (марки, объёмы, годы) загружаются
+        автоматически из Google Таблицы при каждом открытии.
+        
+        Чтобы добавить/убрать фильтр:
+        — Добавьте или удалите filter-group в HTML ниже
+        — Добавьте логику в buildFilters() и applyFilters() в js/main.js
+        ════════════════════════════════════════════════════════ -->
+
+      <!-- Марка / модель (заполняется из колонки "Brand, model") -->
+      <div class="filter-group">
+        <span class="filter-label">Марка / модель</span>
+        <select class="filter-input" id="filterBrand">
+          <option value="">Все марки</option>
+          <!-- Значения добавляются динамически из js/main.js → buildFilters() -->
+        </select>
+      </div>
+
+      <!-- Объём двигателя (заполняется из колонки "Engine capacity") -->
+      <div class="filter-group">
+        <span class="filter-label">Двигатель, л</span>
+        <select class="filter-input" id="filterEngine">
+          <option value="">Любой</option>
+          <!-- Значения добавляются динамически из js/main.js → buildFilters() -->
+        </select>
+      </div>
+
+      <!-- Год выпуска (заполняется из колонки "Year") -->
+      <div class="filter-group">
+        <span class="filter-label">Год выпуска</span>
+        <select class="filter-input" id="filterYear">
+          <option value="">Любой</option>
+          <!-- Значения добавляются динамически из js/main.js → buildFilters() -->
+        </select>
+      </div>
+
+      <!-- Цена от / до -->
+      <div class="filter-group">
+        <span class="filter-label">Цена, ₽</span>
+        <div class="filter-row">
+          <input class="filter-input" id="filterPriceMin" type="number" placeholder="от" min="0" step="100000" />
+          <span class="filter-row-sep">—</span>
+          <input class="filter-input" id="filterPriceMax" type="number" placeholder="до" min="0" step="100000" />
+        </div>
+      </div>
+
+      <!-- Аукционный балл от / до (из колонки "Auction rate") -->
+      <div class="filter-group">
+        <span class="filter-label">Аукц. балл</span>
+        <div class="filter-row">
+          <input class="filter-input" id="filterRateMin" type="number" placeholder="от" min="0" max="5" step="0.5" />
+          <span class="filter-row-sep">—</span>
+          <input class="filter-input" id="filterRateMax" type="number" placeholder="до" min="0" max="5" step="0.5" />
+        </div>
+      </div>
+
+      <!-- Сброс всех фильтров -->
+      <button class="btn-reset" id="btnReset">
+        <i class="fa-solid fa-xmark"></i> Сбросить
+      </button>
+
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================
+     СЕТКА КАТАЛОГА
+     ================================================
+     Карточки загружаются из Google Таблицы.
+     При клике на карточку — переход на car.html?id=X
+     
+     Если таблица пуста или недоступна —
+     отображается сообщение об обновлении каталога.
+====================================================== -->
+<section class="catalog-section">
+  <div class="container">
+
+    <!-- Счётчик результатов -->
+    <p class="catalog-count" id="catalogCount"></p>
+
+    <!-- Сетка карточек — заполняется через JS -->
+    <div class="catalog-grid" id="catalogGrid">
+      <!-- Карточки рендерятся из js/main.js → initCatalogPage() -->
+    </div>
+
+  </div>
+</section>
+
+<!-- ======================================================
+     ФОРМА ЗАЯВКИ
+====================================================== -->
+<section class="order-form-section" id="order-form">
+  <div class="container">
+    <div class="order-form-inner">
+
+      <div>
+        <span class="order-form-label">Быстрая заявка</span>
+        <h2 class="order-form-title">Оставить<br><span>заявку</span></h2>
+        <p class="order-form-sub">Свяжемся в течение 15 минут и подберём лучший вариант под ваш бюджет</p>
+        <div class="order-form-perks">
+          <div class="order-form-perk"><i class="fa-solid fa-circle-check"></i>Бесплатная консультация</div>
+          <div class="order-form-perk"><i class="fa-solid fa-circle-check"></i>Подбор авто под ваш запрос</div>
+          <div class="order-form-perk"><i class="fa-solid fa-circle-check"></i>Доставка по всей России</div>
+        </div>
+      </div>
+
+      <form class="contact-form" id="contactForm"
+            action="https://formsubmit.co/plgtrustauto@gmail.com"
+            method="POST"
+            novalidate>
+
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_next" value="https://plg-auto.ru/spasibo.html">
+        <input type="hidden" name="_subject" value="Новая заявка с сайта PLG TRUST AUTO">
+        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+        <input type="hidden" name="_timestamp" id="formTimestamp">
+
+        <div class="form-row">
+          <div class="form-field">
+            <input type="text" name="name" placeholder="Ваше имя" required autocomplete="name">
+          </div>
+          <div class="form-field">
+            <input type="tel" name="phone" placeholder="+7 (___) ___-__-__" required autocomplete="tel">
+          </div>
+        </div>
+        <div class="form-field">
+          <input type="email" name="email" placeholder="Ваш email" required autocomplete="email">
+        </div>
+        <div class="form-field">
+          <textarea name="comment" rows="3" placeholder="Опишите, какой автомобиль ищете"></textarea>
+        </div>
+
+        <div class="form-msg" id="formMsg"></div>
+
+        <button type="submit" class="btn btn-red form-submit-btn">
+          <i class="fa-solid fa-paper-plane"></i>
+          Отправить заявку
+        </button>
+
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================
+     FOOTER
+====================================================== -->
+<footer class="footer" id="contacts">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-logo">
+        <img src="images/logo.png" alt="PLG TRUST AUTO" />
+      </div>
+      <div class="footer-links">
+        <a href="tel:+79940115120" class="footer-link">
+          <i class="fa-solid fa-phone"></i>
+          8 (994) 011-51-20
+        </a>
+        <span class="footer-link" style="cursor:default;pointer-events:none;">
+          <i class="fa-solid fa-location-dot"></i>
+          ул. Пушкинская, 40, Владивосток
+        </span>
+        <span class="footer-link" style="cursor:default;pointer-events:none;">
+          <i class="fa-solid fa-truck-fast"></i>
+          Россия, доставка по всей стране
+        </span>
+      </div>
+      <div class="footer-social">
+        <!-- Замените # на ссылки на ваши мессенджеры -->
+        <!-- Ссылки в футере — замените при необходимости -->
+        <a href="https://wa.me/79940115120" target="_blank" rel="noopener" class="social-btn" title="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+        <a href="https://t.me/+79940115120" target="_blank" rel="noopener" class="social-btn" title="Telegram"><i class="fa-brands fa-telegram"></i></a>
+        <!-- Дром: ваш профиль дилера -->
+        <a href="https://auto.drom.ru/dealer338933/" target="_blank" rel="noopener" class="social-btn" title="Drom.ru"><i class="fa-solid fa-car"></i></a>
+        <!-- 2ГИС: ваша организация во Владивостоке -->
+        <a href="https://2gis.ru/vladivostok/firm/70000001102721992" target="_blank" rel="noopener" class="social-btn" title="2ГИС"><i class="fa-solid fa-map-location-dot"></i></a>
+      </div>
+    </div>
+    <div class="footer-divider"></div>
+    <div class="footer-bottom">
+      <span>© 2025 PLG TRUST AUTO. Все права защищены.</span>
+      <span>Импорт автомобилей из Азии</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+
+<!-- Плавающая кнопка связи — логика в js/main.js → initFloatContact() -->
+<div class="float-contact" id="floatContact">
+  <div class="float-menu" id="floatMenu">
+    <!-- WhatsApp: замените номер в href при необходимости -->
+    <a href="https://wa.me/79940115120"
+       target="_blank" rel="noopener"
+       class="float-menu-item float-menu-wa">
+      <i class="fa-brands fa-whatsapp"></i>
+      <span>WhatsApp</span>
+    </a>
+    <!-- Telegram: замените ссылку на t.me/НИК если есть username -->
+    <a href="https://t.me/+79940115120"
+       target="_blank" rel="noopener"
+       class="float-menu-item float-menu-tg">
+      <i class="fa-brands fa-telegram"></i>
+      <span>Telegram</span>
+    </a>
+    <!-- MAX: прямая ссылка на профиль в мессенджере MAX -->
+    <a href="https://max.ru/u/f9LHodD0cOISCTk0DQTRn0xU-4llkYs7sHMbETWTR81H-R7OX7nhIqQWTsE"
+       target="_blank" rel="noopener"
+       class="float-menu-item float-menu-max">
+      <i class="fa-solid fa-mobile-screen-button"></i>
+      <span>MAX</span>
+    </a>
+  </div>
+  <button class="float-btn" id="floatBtn" aria-label="Связаться через мессенджер">
+    <i class="fa-solid fa-comment-dots"></i>
+    <span>Связаться</span>
+  </button>
+</div>
+
+<!-- ========================================================
+     МОДАЛЬНОЕ ОКНО для полноэкранного просмотра фото
+     Открывается по клику на фото в карточке каталога
+     Закрывается кликом на фон, крестик или клавишей Escape
+     ======================================================== -->
+<div class="photo-modal" id="photoModal" aria-modal="true" role="dialog" aria-label="Просмотр фото">
+  <button class="photo-modal-close" id="photoModalClose" aria-label="Закрыть">
+    <i class="fa-solid fa-xmark"></i>
+  </button>
+  <img class="photo-modal-img" id="photoModalImg" src="" alt="Фото автомобиля">
+</div>
+
+</body>
+</html>

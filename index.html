@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PLG Trust Auto — Импорт автомобилей из Азии</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%232B2B2B'/><text x='4' y='22' font-size='16' font-weight='900' fill='%23C9A84C' font-family='sans-serif'>P</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+
+</head>
+<body data-page="index">
+
+<!-- ======================================================
+     PRELOADER
+====================================================== -->
+<div id="preloader">
+  <div class="preloader-logo">
+    <img src="images/logo.png" alt="PGL TRUST AUTO" />
+  </div>
+  <button class="preloader-next" id="preloader-btn">
+    ДАЛЕЕ
+    <i class="fa-solid fa-chevron-down"></i>
+  </button>
+</div>
+
+<!-- ======================================================
+     MAIN SITE
+====================================================== -->
+<div id="site">
+
+  <!-- HEADER -->
+  <header class="header" id="header">
+    <div class="container">
+      <div class="header-inner">
+        <a href="index.html" class="logo">
+          <img src="images/logo.png" alt="PLG TRUST AUTO" />
+        </a>
+        <nav class="header-nav">
+          <a href="index.html" class="nav-link active">Главная</a>
+          <a href="catalog.html" class="nav-link nav-link--catalog">
+            <i class="fa-solid fa-car-side"></i> Каталог
+          </a>
+          <a href="#contacts" class="nav-link">Контакты</a>
+        </nav>
+        <a href="tel:+79940115120" class="header-phone">
+          <i class="fa-solid fa-phone"></i>
+          <span>8 (994) 011-51-20</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="hero-bg-shape"></div>
+    <div class="hero-bg-dots"></div>
+    <div class="container">
+      <div class="hero-inner">
+
+        <div class="hero-content reveal">
+          <div class="hero-eyebrow">
+            <div class="hero-dot"></div>
+            Импорт из Азии
+          </div>
+          <h1 class="hero-title">ВАШ АВТО<br/><span>ИЗ-ЗА ГРАНИЦЫ</span></h1>
+          <p class="hero-sub">Без стресса, рисков и скрытых платежей — полностью под ключ</p>
+          <div class="hero-btns">
+            <!--
+              Замените href="#" на ссылку WhatsApp / Telegram / CRM:
+              Например: href="https://wa.me/79940115120"
+            -->
+            <a href="#order-form" class="btn btn-red">
+              <i class="fa-solid fa-paper-plane"></i>
+              Оставить заявку
+            </a>
+            <a href="tel:+79940115120" class="btn btn-outline">
+              <i class="fa-solid fa-phone"></i>
+              8 (994) 011-51-20
+            </a>
+          </div>
+        </div>
+
+        <!-- CAROUSEL: вращение 3 автомобилей -->
+        <div class="hero-visual reveal d2">
+          <div class="hero-deco-2"></div>
+          <div class="hero-carousel-wrap">
+            <div class="hero-carousel" id="heroCarousel">
+
+              <!-- Слайд 1: BMW X1 -->
+              <div class="hero-slide active">
+                <img src="images/car1.png" alt="BMW X1" />
+              </div>
+
+              <!-- Слайд 2: Toyota Prius -->
+              <div class="hero-slide">
+                <img src="images/car2.png" alt="Toyota Prius" />
+              </div>
+
+              <!-- Слайд 3: Suzuki Jimny -->
+              <div class="hero-slide">
+                <img src="images/car3.png" alt="Suzuki Jimny" />
+              </div>
+
+              <!-- Слайд 4: Mercedes C Cabriolet -->
+              <div class="hero-slide">
+                <img src="images/car4.png" alt="Mercedes C Cabriolet" />
+              </div>
+
+            </div>
+
+            <!-- Прогресс-полоса -->
+            <div class="carousel-progress">
+              <div class="carousel-progress-bar" id="progressBar"></div>
+            </div>
+
+            <!-- Точки-навигация -->
+            <div class="carousel-dots">
+              <button class="cdot active" data-index="0" aria-label="Слайд 1"></button>
+              <button class="cdot" data-index="1" aria-label="Слайд 2"></button>
+              <button class="cdot" data-index="2" aria-label="Слайд 3"></button>
+              <button class="cdot" data-index="3" aria-label="Слайд 4"></button>
+            </div>
+
+            <!-- Бейдж -->
+            <div class="hero-badge">
+              <i class="fa-solid fa-shield-halved"></i>
+              <div class="hero-badge-text">
+                <strong>Проверено</strong>
+              </div>
+            </div>
+
+          </div>
+          <div class="hero-deco"></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- КТО МЫ -->
+  <section class="about" id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="reveal">
+          <span class="label">О нас</span>
+          <h2 class="section-title title-dark">КТО <span>МЫ?</span></h2>
+          <div class="red-bar"></div>
+          <!-- Главный слоган блока «Кто мы» -->
+          <p class="about-quote">
+            "Забудьте про стресс — мы все сделаем за вас!"
+          </p>
+        </div>
+        <div class="reveal d2">
+          <!-- Описание команды: страны — только Азия (Япония, Китай, Корея) -->
+          <p class="about-desc">
+            Команда PLG TRUST AUTO помогает покупателям по всей России приобретать автомобили из Японии, Китая, Кореи. Мы тщательно подбираем каждую машину, проверяем её состояние и историю, берём на себя все юридические процедуры — от покупки до помощи в постановке на учёт в РФ.
+          </p>
+        </div>
+      </div>
+      <div class="stats-row">
+        <div class="stat-card reveal d1">
+          <span class="stat-num">100+</span>
+          <span class="stat-lbl">Авто привезено</span>
+        </div>
+        <div class="stat-card reveal d2">
+          <span class="stat-num">5+</span>
+          <span class="stat-lbl">Лет на рынке</span>
+        </div>
+        <div class="stat-card reveal d3">
+          <span class="stat-num">0</span>
+          <span class="stat-lbl">Скрытых платежей</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ЧТО МЫ ДЕЛАЕМ -->
+  <section class="services" id="services">
+    <div class="container">
+      <div class="services-head reveal">
+        <span class="label" style="justify-content:center;">Наши услуги</span>
+        <h2 class="section-title">ЧТО МЫ <span>ДЕЛАЕМ?</span></h2>
+        <div class="red-bar"></div>
+      </div>
+
+      <!-- 4 шага работы с клиентом: 01–04 -->
+      <div class="steps-grid">
+
+        <div class="svc-card reveal d1">
+          <div class="svc-icon"><i class="fa-solid fa-comments"></i></div>
+          <div class="svc-num">01</div>
+          <div class="svc-title">Слушаем ваши пожелания</div>
+          <p class="svc-desc">Слушаем ваши пожелания и подбираем авто по вашим характеристикам и бюджету.</p>
+        </div>
+
+        <div class="svc-card reveal d2">
+          <div class="svc-icon"><i class="fa-solid fa-shield-halved"></i></div>
+          <div class="svc-num">02</div>
+          <div class="svc-title">Проверяем автомобиль</div>
+          <p class="svc-desc">Проверяем автомобиль по всем базам, историю, пробег, юридическую чистоту.</p>
+        </div>
+
+        <div class="svc-card reveal d3">
+          <div class="svc-icon"><i class="fa-solid fa-gavel"></i></div>
+          <div class="svc-num">03</div>
+          <div class="svc-title">Покупаем и организуем доставку</div>
+          <p class="svc-desc">Покупаем на аукционе или у проверенного продавца, оформляем все документы и организуем доставку.</p>
+        </div>
+
+        <div class="svc-card reveal d1">
+          <div class="svc-icon"><i class="fa-solid fa-flag-checkered"></i></div>
+          <div class="svc-num">04</div>
+          <div class="svc-title">Передаём с полным пакетом</div>
+          <p class="svc-desc">Передаём автомобиль вам в РФ с полным пакетом документов, помогаем с постановкой на учёт.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ДОСТАВКА -->
+  <section class="delivery" id="delivery">
+    <div class="container">
+      <div class="delivery-inner">
+        <div class="reveal">
+          <span class="label">Логистика</span>
+          <h2 class="section-title">ДОСТАВКА</h2>
+          <div class="red-bar"></div>
+          <!-- Основной текст доставки: порты Дальнего Востока + все виды транспорта -->
+          <p class="delivery-text">
+            Отправляем авто морем (включая порты Камчатки, Магадана, Сахалина) и наземным транспортом (автовоз / железная дорога). Проходим все проверки и таможню. И обязательно делимся видео и фото, чтобы вы видели свою машину во всех деталях!
+          </p>
+          <div class="route-list">
+            <div class="route-item">
+              <div class="route-icon"><i class="fa-solid fa-ship"></i></div>
+              Морской транспорт (Азия → Россия)
+            </div>
+            <div class="route-item">
+              <div class="route-icon"><i class="fa-solid fa-truck"></i></div>
+              Наземная доставка (автовоз / ж/д)
+            </div>
+            <div class="route-item">
+              <div class="route-icon"><i class="fa-solid fa-photo-film"></i></div>
+              Фото и видео на каждом этапе
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ПРОЗРАЧНОСТЬ -->
+  <section class="transparency" id="transparency">
+    <div class="container">
+      <div class="transparency-inner">
+
+        <!-- Левая колонка: заголовок + три пункта прозрачности -->
+        <div class="reveal">
+          <span class="label">Честный бизнес</span>
+          <h2 class="section-title title-dark">РАБОТАЕМ <span>ПРОЗРАЧНО</span></h2>
+          <div class="red-bar"></div>
+
+          <!-- Пункт 1: Invoice -->
+          <div class="transp-item">
+            <div class="transp-item-num">1</div>
+            <div>
+              <p class="transp-item-title">Invoice (стоимость авто на аукционе + расходы) выставляется на клиента.</p>
+              <p class="transp-text">
+                Invoice — это документ, который подтверждает покупку автомобиля на аукционе. В нём указана финальная цена лота с учётом всех аукционных сборов.
+                <span class="transp-plus">Плюс: вы видите реальную стоимость авто без накруток.</span>
+              </p>
+            </div>
+          </div>
+
+          <!-- Пункт 2: Таможенная пошлина -->
+          <div class="transp-item">
+            <div class="transp-item-num">2</div>
+            <div>
+              <p class="transp-item-title">Таможенная пошлина и таможенные сборы выставляются на клиента.</p>
+              <p class="transp-text">
+                Все таможенные платежи рассчитываются по единым ставкам ФТС.
+                <span class="transp-plus">Плюс: вы платите только то, что положено по закону, без скрытых комиссий.</span>
+              </p>
+            </div>
+          </div>
+
+          <!-- Пункт 3: ЭПТС -->
+          <div class="transp-item">
+            <div class="transp-item-num">3</div>
+            <div>
+              <p class="transp-item-title">Электронный ПТС (паспорт транспортного средства) выдаётся на клиента.</p>
+              <p class="transp-text">
+                ЭПТС оформляется в электронном виде и регистрируется в реестре.
+                <span class="transp-plus">Плюс: вы становитесь владельцем авто с прозрачной историей, что упрощает последующую продажу и постановку на учёт.</span>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Правая колонка: итоговый блок «С нами — всё прозрачно» -->
+        <div class="reveal d2">
+          <div class="warning-card">
+            <div class="warning-label">
+              <i class="fa-solid fa-shield-halved"></i>
+              С нами — всё прозрачно
+            </div>
+            <p>
+              Мы — <strong>юридическое лицо</strong>, работаем в полном соответствии с законодательством РФ.
+            </p>
+            <p style="margin-top:12px;">
+              Заключаем <strong>договор</strong>, в котором фиксируем все характеристики автомобиля, его цену, порядок оплаты и сроки.
+            </p>
+            <p style="margin-top:12px;">
+              Авто передаём по <strong>акту приёма-передачи</strong> — вы подписываете документ только после осмотра автомобиля и проверки всех данных.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ПРОДАННЫЕ АВТОМОБИЛИ -->
+  <section class="sold-cars" id="sold-cars">
+    <div class="container">
+
+      <div class="sold-head reveal">
+        <span class="label">Уже у владельцев</span>
+        <h2 class="section-title">ПРОДАННЫЕ <span>АВТОМОБИЛИ</span></h2>
+        <div class="red-bar"></div>
+        <p class="sold-sub">Реальные авто, которые уже уехали к своим хозяевам — смотрите характеристики и цены</p>
+      </div>
+
+      <div class="sold-grid">
+
+        <!-- ── Автомобиль 1 ──────────────────────────── -->
+        <div class="sold-card reveal d1">
+          <div class="sold-img-wrap">
+            <img src="images/mitsubishi-eclipse-cross.jpg"
+                 alt="Mitsubishi Eclipse Cross 2023"
+                 class="sold-img"
+                 loading="lazy">
+            <div class="sold-badge">
+              <i class="fa-solid fa-circle-check"></i> Продано
+            </div>
+            <div class="sold-score">
+              <i class="fa-solid fa-star"></i> 5
+            </div>
+          </div>
+          <div class="sold-body">
+            <div class="sold-name">Mitsubishi Eclipse Cross 2023</div>
+            <div class="sold-specs">
+              <div class="sold-spec"><i class="fa-solid fa-gears"></i>1,5 л · 150 л.с.</div>
+              <div class="sold-spec"><i class="fa-solid fa-arrows-rotate"></i>4WD</div>
+              <div class="sold-spec"><i class="fa-solid fa-road"></i>5 тыс. км</div>
+            </div>
+            <div class="sold-price-row">
+              <div class="sold-price">2 500 000 ₽</div>
+              <div class="sold-label-sold">Продан</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── Автомобиль 2 ──────────────────────────── -->
+        <div class="sold-card reveal d2">
+          <div class="sold-img-wrap">
+            <img src="images/suzuki-jimny-sierra.jpg"
+                 alt="Suzuki Jimny Sierra 2023"
+                 class="sold-img"
+                 loading="lazy">
+            <div class="sold-badge">
+              <i class="fa-solid fa-circle-check"></i> Продано
+            </div>
+            <div class="sold-score">
+              <i class="fa-solid fa-star"></i> 5
+            </div>
+          </div>
+          <div class="sold-body">
+            <div class="sold-name">Suzuki Jimny Sierra 2023</div>
+            <div class="sold-specs">
+              <div class="sold-spec"><i class="fa-solid fa-gears"></i>1,5 л · 102 л.с.</div>
+              <div class="sold-spec"><i class="fa-solid fa-arrows-rotate"></i>4WD · JC</div>
+              <div class="sold-spec"><i class="fa-solid fa-road"></i>2 тыс. км</div>
+            </div>
+            <div class="sold-price-row">
+              <div class="sold-price">2 050 000 ₽</div>
+              <div class="sold-label-sold">Продан</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── Автомобиль 3 ──────────────────────────── -->
+        <div class="sold-card reveal d3">
+          <div class="sold-img-wrap">
+            <img src="images/toyota-c-hr.jpg"
+                 alt="Toyota C-HR 2017"
+                 class="sold-img"
+                 loading="lazy">
+            <div class="sold-badge">
+              <i class="fa-solid fa-circle-check"></i> Продано
+            </div>
+            <div class="sold-score">
+              <i class="fa-solid fa-star"></i> 4
+            </div>
+          </div>
+          <div class="sold-body">
+            <div class="sold-name">Toyota C-HR 2017</div>
+            <div class="sold-specs">
+              <div class="sold-spec"><i class="fa-solid fa-gears"></i>1,2 л · 116 л.с.</div>
+              <div class="sold-spec"><i class="fa-solid fa-arrows-rotate"></i>4WD · G-T</div>
+              <div class="sold-spec"><i class="fa-solid fa-road"></i>54 тыс. км</div>
+            </div>
+            <div class="sold-price-row">
+              <div class="sold-price">1 550 000 ₽</div>
+              <div class="sold-label-sold">Продан</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── Автомобиль 4 ──────────────────────────── -->
+        <div class="sold-card reveal d1">
+          <div class="sold-img-wrap">
+            <img src="images/toyota-corolla-cross.jpg"
+                 alt="Toyota Corolla Cross 2022"
+                 class="sold-img"
+                 loading="lazy">
+            <div class="sold-badge">
+              <i class="fa-solid fa-circle-check"></i> Продано
+            </div>
+            <div class="sold-score">
+              <i class="fa-solid fa-star"></i> 4,5
+            </div>
+          </div>
+          <div class="sold-body">
+            <div class="sold-name">Toyota Corolla Cross 2022</div>
+            <div class="sold-specs">
+              <div class="sold-spec"><i class="fa-solid fa-gears"></i>1,8 л · 140 л.с.</div>
+              <div class="sold-spec"><i class="fa-solid fa-arrows-rotate"></i>2WD · Z</div>
+              <div class="sold-spec"><i class="fa-solid fa-road"></i>30 тыс. км</div>
+            </div>
+            <div class="sold-price-row">
+              <div class="sold-price">2 300 000 ₽</div>
+              <div class="sold-label-sold">Продан</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── Автомобиль 5 ──────────────────────────── -->
+        <div class="sold-card reveal d2">
+          <div class="sold-img-wrap">
+            <img src="images/toyota-yaris-cross.jpg"
+                 alt="Toyota Yaris Cross 2023"
+                 class="sold-img"
+                 loading="lazy">
+            <div class="sold-badge">
+              <i class="fa-solid fa-circle-check"></i> Продано
+            </div>
+            <div class="sold-score">
+              <i class="fa-solid fa-star"></i> 4,5
+            </div>
+          </div>
+          <div class="sold-body">
+            <div class="sold-name">Toyota Yaris Cross 2023</div>
+            <div class="sold-specs">
+              <div class="sold-spec"><i class="fa-solid fa-gears"></i>1,5 л · 120 л.с.</div>
+              <div class="sold-spec"><i class="fa-solid fa-arrows-rotate"></i>4WD · Z</div>
+              <div class="sold-spec"><i class="fa-solid fa-road"></i>20 тыс. км</div>
+            </div>
+            <div class="sold-price-row">
+              <div class="sold-price">1 770 000 ₽</div>
+              <div class="sold-label-sold">Продан</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── Автомобиль 6 ──────────────────────────── -->
+        <div class="sold-card reveal d3">
+          <div class="sold-img-wrap">
+            <img src="images/honda-vezel.jpg"
+                 alt="Honda Vezel 2023"
+                 class="sold-img"
+                 loading="lazy">
+            <div class="sold-badge">
+              <i class="fa-solid fa-circle-check"></i> Продано
+            </div>
+            <div class="sold-score">
+              <i class="fa-solid fa-star"></i> 4,5
+            </div>
+          </div>
+          <div class="sold-body">
+            <div class="sold-name">Honda Vezel 2023</div>
+            <div class="sold-specs">
+              <div class="sold-spec"><i class="fa-solid fa-gears"></i>1,5 л · 118 л.с.</div>
+              <div class="sold-spec"><i class="fa-solid fa-arrows-rotate"></i>2WD · G</div>
+              <div class="sold-spec"><i class="fa-solid fa-road"></i>35 тыс. км</div>
+            </div>
+            <div class="sold-price-row">
+              <div class="sold-price">1 800 000 ₽</div>
+              <div class="sold-label-sold">Продан</div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /sold-grid -->
+    </div>
+  </section>
+
+  <!-- ОТЗЫВЫ -->
+  <section class="reviews" id="reviews">
+    <div class="container">
+
+      <div class="reviews-head reveal">
+        <span class="label">Реальные клиенты</span>
+        <h2 class="section-title">ОТЗЫВЫ <span>О НАС</span></h2>
+        <div class="red-bar"></div>
+      </div>
+
+      <div class="reviews-grid">
+
+        <!-- Отзыв 1 -->
+        <div class="review-card reveal d1">
+          <div class="review-stars">
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+          </div>
+          <p class="review-text">
+            Хочу сказать огромное спасибо ребятам!!! Машина огонь!!! Всем советую!!!! Оперативно и быстро все пришло!!!! Цена адекватная!!!!!!
+          </p>
+          <div class="review-source-row">
+            <div class="review-platform">
+              <i class="fa-solid fa-map-marker-alt"></i>
+              2ГИС
+            </div>
+            <div class="review-verified">
+              <i class="fa-solid fa-circle-check"></i>
+              Подтверждено
+            </div>
+          </div>
+        </div>
+
+        <!-- Отзыв 2 -->
+        <div class="review-card reveal d2">
+          <div class="review-stars">
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+          </div>
+          <p class="review-text">
+            Отличная компания. Обратился к ним, когда был за рубежом — предложили купить машину так, чтобы к моему возвращению через 2 месяца она пришла в Россию. В Японии приобрёл зимние колёса и багажник, установили прямо там. Машина пришла в идеальном состоянии. Спасибо ребятам за проделанную работу — на одного счастливого обладателя авто стало больше 🤝
+          </p>
+          <div class="review-source-row">
+            <div class="review-platform">
+              <i class="fa-solid fa-map-marker-alt"></i>
+              2ГИС
+            </div>
+            <div class="review-verified">
+              <i class="fa-solid fa-circle-check"></i>
+              Подтверждено
+            </div>
+          </div>
+        </div>
+
+        <!-- Отзыв 3 -->
+        <div class="review-card reveal d3">
+          <div class="review-stars">
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+          </div>
+          <p class="review-text">
+            Привёз через эту компанию Прадо. Ребята показали себя с наилучшей стороны: предложили несколько вариантов, объяснили, как работает аукцион, расшифровали аукционник. Сервис на 5 с плюсом! Авто приобретён за адекватные деньги, без дополнительных издержек, по срокам — всё согласно договору. Воспользовался рассрочкой на 6 месяцев. Всем рекомендую! Пока курсы радуют — везите авто через эту компанию!
+          </p>
+          <div class="review-source-row">
+            <div class="review-platform">
+              <i class="fa-solid fa-car"></i>
+              Drom.ru
+            </div>
+            <div class="review-verified">
+              <i class="fa-solid fa-circle-check"></i>
+              Подтверждено
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Ссылки на платформы -->
+      <div class="platform-links reveal">
+        <a href="https://auto.drom.ru/dealer338933/" target="_blank" rel="noopener" class="platform-btn">
+          <i class="fa-solid fa-car" style="font-size:20px;color:var(--gold);"></i>
+          <div class="platform-btn-label">
+            <span>Drom.ru</span>
+            <small>Читать отзывы</small>
+          </div>
+          <i class="fa-solid fa-arrow-up-right-from-square" style="font-size:11px;color:var(--muted);margin-left:4px;"></i>
+        </a>
+        <a href="https://2gis.ru/vladivostok/firm/70000001102721992" target="_blank" rel="noopener" class="platform-btn">
+          <i class="fa-solid fa-map-location-dot" style="font-size:20px;color:var(--gold);"></i>
+          <div class="platform-btn-label">
+            <span>2ГИС</span>
+            <small>Читать отзывы</small>
+          </div>
+          <i class="fa-solid fa-arrow-up-right-from-square" style="font-size:11px;color:var(--muted);margin-left:4px;"></i>
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta" id="cta">
+    <div class="cta-glow"></div>
+    <div class="container">
+      <div class="cta-inner reveal">
+        <h2 class="cta-title">ГОТОВЫ НАЙТИ<br/><span>ВАШ АВТОМОБИЛЬ?</span></h2>
+        <p class="cta-sub">Оставьте заявку — свяжемся в течение 15 минут и подберём лучший вариант</p>
+        <div class="cta-btns">
+          <!--
+            Замените href="#" на ссылку формы / мессенджера:
+            href="https://wa.me/79940115120?text=Хочу%20заказать%20авто"
+          -->
+          <a href="#order-form" class="btn btn-red" style="font-size:16px;padding:20px 52px;">
+            <i class="fa-solid fa-paper-plane"></i>
+            ОСТАВИТЬ ЗАЯВКУ
+          </a>
+          <a href="tel:+79940115120" class="cta-phone-link">
+            <i class="fa-solid fa-phone"></i>
+            8 (994) 011-51-20
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================
+       ФОРМА ЗАЯВКИ
+  ====================================================== -->
+  <section class="order-form-section" id="order-form">
+    <div class="container">
+      <div class="order-form-inner">
+
+        <!-- Левая колонка: текст -->
+        <div>
+          <span class="order-form-label">Быстрая заявка</span>
+          <h2 class="order-form-title">Оставить<br><span>заявку</span></h2>
+          <p class="order-form-sub">Свяжемся в течение 15 минут и подберём лучший вариант под ваш бюджет</p>
+          <div class="order-form-perks">
+            <div class="order-form-perk"><i class="fa-solid fa-circle-check"></i>Бесплатная консультация</div>
+            <div class="order-form-perk"><i class="fa-solid fa-circle-check"></i>Подбор авто под ваш запрос</div>
+            <div class="order-form-perk"><i class="fa-solid fa-circle-check"></i>Доставка по всей России</div>
+          </div>
+        </div>
+
+        <!-- Правая колонка: форма -->
+        <!--
+          ФОРМSUBMIT — сервис отправки форм без сервера.
+          Документация: https://formsubmit.co
+
+          Email для получения заявок: plgtrustauto@gmail.com
+          Чтобы сменить — замените email в атрибуте action ниже.
+          При первой отправке FormSubmit пришлёт письмо-подтверждение на этот адрес —
+          нужно кликнуть по ссылке в нём, после чего заявки начнут приходить.
+          ВАЖНО: если письма не приходят — проверьте папку «Спам».
+        -->
+        <form class="contact-form" id="contactForm"
+              action="https://formsubmit.co/plgtrustauto@gmail.com"
+              method="POST"
+              novalidate>
+
+          <!-- ── FormSubmit: служебные поля ──────────────── -->
+          <!-- Отключает встроенную капчу FormSubmit -->
+          <input type="hidden" name="_captcha" value="false">
+
+          <!--
+            Страница «Спасибо» после отправки (если нет JS / браузер перенаправит).
+            Замените URL на реальный адрес вашей страницы благодарности:
+            Например: https://plg-auto.ru/spasibo.html
+          -->
+          <input type="hidden" name="_next" value="https://plg-auto.ru/spasibo.html">
+
+          <!-- Тема письма в вашем почтовом ящике -->
+          <input type="hidden" name="_subject" value="Новая заявка с сайта PLG TRUST AUTO">
+
+          <!--
+            HONEYPOT — ловушка для ботов.
+            Поле скрыто от людей. Реальный пользователь его не заполняет.
+            Если заполнено — форма блокируется на стороне JS (см. main.js).
+          -->
+          <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+
+          <!-- Метка времени — защита от повторного submit -->
+          <input type="hidden" name="_timestamp" id="formTimestamp">
+
+          <!-- ── Поля формы ────────────────────────────── -->
+          <div class="form-row">
+            <div class="form-field">
+              <input type="text" name="name" placeholder="Ваше имя" required autocomplete="name">
+            </div>
+            <div class="form-field">
+              <input type="tel" name="phone" placeholder="+7 (___) ___-__-__" required autocomplete="tel">
+            </div>
+          </div>
+          <div class="form-field">
+            <input type="email" name="email" placeholder="Ваш email" required autocomplete="email">
+          </div>
+          <div class="form-field">
+            <textarea name="comment" rows="3" placeholder="Опишите, какой автомобиль ищете"></textarea>
+          </div>
+
+          <!-- Статус отправки (JS подставляет текст) -->
+          <div class="form-msg" id="formMsg"></div>
+
+          <button type="submit" class="btn btn-red form-submit-btn">
+            <i class="fa-solid fa-paper-plane"></i>
+            Отправить заявку
+          </button>
+
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer" id="contacts">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-logo">
+          <img src="images/logo.png" alt="PLG TRUST AUTO" />
+        </div>
+        <div class="footer-links">
+          <a href="tel:+79940115120" class="footer-link">
+            <i class="fa-solid fa-phone"></i>
+            8 (994) 011-51-20
+          </a>
+          <span class="footer-link" style="cursor:default;pointer-events:none;">
+            <i class="fa-solid fa-location-dot"></i>
+            ул. Пушкинская, 40, Владивосток
+          </span>
+          <span class="footer-link" style="cursor:default;pointer-events:none;">
+            <i class="fa-solid fa-truck-fast"></i>
+            Россия, доставка по всей стране
+          </span>
+        </div>
+        <div class="footer-social">
+          <!-- WhatsApp: замените номер в href при необходимости -->
+          <a href="https://wa.me/79940115120" target="_blank" rel="noopener" class="social-btn" title="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+          <!-- Telegram: замените на t.me/НИК если есть username -->
+          <a href="https://t.me/+79940115120" target="_blank" rel="noopener" class="social-btn" title="Telegram"><i class="fa-brands fa-telegram"></i></a>
+          <!-- Дром: профиль дилера -->
+          <a href="https://auto.drom.ru/dealer338933/" target="_blank" rel="noopener" class="social-btn" title="Drom.ru"><i class="fa-solid fa-car"></i></a>
+          <!-- 2ГИС: организация во Владивостоке -->
+          <a href="https://2gis.ru/vladivostok/firm/70000001102721992" target="_blank" rel="noopener" class="social-btn" title="2ГИС"><i class="fa-solid fa-map-location-dot"></i></a>
+        </div>
+      </div>
+      <div class="footer-divider"></div>
+      <div class="footer-bottom">
+        <span>© 2025 PGL TRUST AUTO. Все права защищены.</span>
+        <span>Импорт автомобилей из Азии</span>
+      </div>
+    </div>
+  </footer>
+
+</div><!-- /site -->
+
+<script src="js/main.js"></script>
+
+<!-- ======================================================
+     ПЛАВАЮЩАЯ КНОПКА СВЯЗИ
+     ──────────────────────────────────────────────────────
+     Чтобы изменить ссылки — замените href у нужной кнопки:
+       WhatsApp: https://wa.me/НОМЕР
+       Telegram: https://t.me/+НОМЕР  или  https://t.me/НИК
+       MAX:      https://max.ru/u/... (ссылка на профиль)
+====================================================== -->
+<div class="float-contact" id="floatContact">
+
+  <!-- Меню мессенджеров (появляется при клике) -->
+  <div class="float-menu" id="floatMenu">
+
+    <!-- WhatsApp -->
+    <a href="https://wa.me/79940115120"
+       target="_blank" rel="noopener"
+       class="float-menu-item float-menu-wa">
+      <i class="fa-brands fa-whatsapp"></i>
+      <span>WhatsApp</span>
+    </a>
+
+    <!-- Telegram -->
+    <a href="https://t.me/+79940115120"
+       target="_blank" rel="noopener"
+       class="float-menu-item float-menu-tg">
+      <i class="fa-brands fa-telegram"></i>
+      <span>Telegram</span>
+    </a>
+
+    <!-- MAX: ссылка на профиль в приложении MAX (max.ru) -->
+    <!-- Проверить ссылку MAX: https://max.ru/u/f9LHodD0cOISCTk0DQTRn0xU-4llkYs7sHMbETWTR81H-R7OX7nhIqQWTsE -->
+    <a href="https://max.ru/u/f9LHodD0cOISCTk0DQTRn0xU-4llkYs7sHMbETWTR81H-R7OX7nhIqQWTsE"
+       target="_blank" rel="noopener"
+       class="float-menu-item float-menu-max">
+      <i class="fa-solid fa-mobile-screen-button"></i>
+      <span>Написать в MAX</span>
+    </a>
+
+  </div>
+
+  <!-- Главная кнопка -->
+  <button class="float-btn" id="floatBtn" aria-label="Связаться через мессенджер">
+    <i class="fa-solid fa-comment-dots"></i>
+    <span>Связаться</span>
+  </button>
+
+</div>
+
+</body>
+</html>

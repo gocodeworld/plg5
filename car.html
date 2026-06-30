@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Автомобиль — PLG TRUST AUTO</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%232B2B2B'/><text x='4' y='22' font-size='16' font-weight='900' fill='%23D4AF37' font-family='sans-serif'>P</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-page="car">
+
+<!-- ======================================================
+     HEADER
+====================================================== -->
+<header class="header" id="header">
+  <div class="container">
+    <div class="header-inner">
+      <a href="index.html" class="logo">
+        <img src="images/logo.png" alt="PLG TRUST AUTO" />
+      </a>
+      <nav class="header-nav">
+        <a href="index.html" class="nav-link">Главная</a>
+        <a href="catalog.html" class="nav-link nav-link--catalog active">
+          <i class="fa-solid fa-car-side"></i> Каталог
+        </a>
+        <a href="index.html#contacts" class="nav-link">Контакты</a>
+      </nav>
+      <!-- Номер для звонка: замените tel:+7XXXXXXXXXX при смене номера -->
+      <a href="tel:+79940115120" class="header-phone">
+        <i class="fa-solid fa-phone"></i>
+        <span>8 (994) 011-51-20</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- ======================================================
+     СТРАНИЦА АВТОМОБИЛЯ
+====================================================== -->
+<div class="car-page">
+  <div class="container">
+
+    <!-- Хлебные крошки -->
+    <nav class="car-breadcrumb">
+      <a href="index.html">Главная</a>
+      <i class="fa-solid fa-chevron-right"></i>
+      <a href="catalog.html">Каталог</a>
+      <i class="fa-solid fa-chevron-right"></i>
+      <!-- Название автомобиля подставляется через JS -->
+      <span id="carBreadcrumb">Загружаем…</span>
+    </nav>
+
+    <!-- Основная сетка: галерея + инфо-панель -->
+    <div class="car-layout">
+
+      <!-- ЛЕВАЯ КОЛОНКА: галерея + описание -->
+      <div>
+
+        <!-- Галерея (главное фото + миниатюры) -->
+        <!-- Заполняется через js/main.js → renderGallery() -->
+        <div class="car-gallery" id="carGallery"></div>
+
+        <!-- Полное описание -->
+        <!-- Скрывается, если поле description пустое -->
+        <div class="car-description" id="carDescWrap">
+          <h3>Описание</h3>
+          <div id="carDesc">
+            <p class="skeleton" style="height:18px;margin-bottom:10px;"></p>
+            <p class="skeleton" style="height:18px;margin-bottom:10px;width:85%;"></p>
+            <p class="skeleton" style="height:18px;width:70%;"></p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ПРАВАЯ КОЛОНКА: цена, характеристики, кнопки -->
+      <div class="car-info-panel">
+
+        <!-- Цена и название -->
+        <div class="car-info-top">
+          <div class="car-info-label">PLG TRUST AUTO</div>
+          <!-- Название заполняется из таблицы -->
+          <div class="car-info-name skeleton" id="carName" style="height:28px;margin-bottom:14px;"></div>
+          <!-- Цена заполняется из таблицы -->
+          <div class="car-info-price skeleton" id="carPrice" style="height:38px;width:60%;"></div>
+        </div>
+
+        <!-- Технические характеристики -->
+        <!-- Заполняется через js/main.js → renderCar() -->
+        <div class="car-specs-list" id="carSpecs">
+          <div class="car-spec-row">
+            <div class="car-spec-key skeleton" style="height:16px;width:100px;"></div>
+            <div class="car-spec-val skeleton" style="height:16px;width:60px;"></div>
+          </div>
+          <div class="car-spec-row">
+            <div class="car-spec-key skeleton" style="height:16px;width:80px;"></div>
+            <div class="car-spec-val skeleton" style="height:16px;width:80px;"></div>
+          </div>
+          <div class="car-spec-row">
+            <div class="car-spec-key skeleton" style="height:16px;width:90px;"></div>
+            <div class="car-spec-val skeleton" style="height:16px;width:70px;"></div>
+          </div>
+        </div>
+
+        <!-- Кнопки действий -->
+        <div class="car-actions">
+
+          <!-- Звонок по номеру: замените tel:+7XXXXXXXXXX при смене номера -->
+          <a href="tel:+79940115120" class="btn btn-red">
+            <i class="fa-solid fa-phone"></i>
+            Позвонить по авто
+          </a>
+
+          <!--
+            КНОПКА «НАПИСАТЬ В WHATSAPP»
+            Замените ссылку на вашу: https://wa.me/79842010314
+          -->
+          <a href="https://wa.me/79842010314" target="_blank" rel="noopener" class="btn btn-outline">
+            <i class="fa-brands fa-whatsapp"></i>
+            Написать в WhatsApp
+          </a>
+
+          <a href="catalog.html" class="btn" style="background:transparent;border:1px solid rgba(255,255,255,0.1);color:var(--muted);font-size:13px;padding:12px 20px;">
+            <i class="fa-solid fa-arrow-left"></i>
+            Назад в каталог
+          </a>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ======================================================
+     ФОРМА ЗАЯВКИ
+====================================================== -->
+<section class="order-form-section" id="order-form">
+  <div class="container">
+    <div class="order-form-inner">
+
+      <div>
+        <span class="order-form-label">Быстрая заявка</span>
+        <h2 class="order-form-title">Запросить<br><span>цену</span></h2>
+        <p class="order-form-sub">Укажите интересующий автомобиль в комментарии — свяжемся в течение 15 минут</p>
+        <div class="order-form-perks">
+          <div class="order-form-perk"><i class="fa-solid fa-circle-check"></i>Бесплатная консультация</div>
+          <div class="order-form-perk"><i class="fa-solid fa-circle-check"></i>Подробный расчёт стоимости</div>
+          <div class="order-form-perk"><i class="fa-solid fa-circle-check"></i>Доставка по всей России</div>
+        </div>
+      </div>
+
+      <form class="contact-form" id="contactForm"
+            action="https://formsubmit.co/plg.trustauto@mail.ru"
+            method="POST"
+            novalidate>
+
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_next" value="https://plg-auto.ru/spasibo.html">
+        <input type="hidden" name="_subject" value="Новая заявка с сайта PLG TRUST AUTO">
+        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+        <input type="hidden" name="_timestamp" id="formTimestamp">
+
+        <div class="form-row">
+          <div class="form-field">
+            <input type="text" name="name" placeholder="Ваше имя" required autocomplete="name">
+          </div>
+          <div class="form-field">
+            <input type="tel" name="phone" placeholder="+7 (___) ___-__-__" required autocomplete="tel">
+          </div>
+        </div>
+        <div class="form-field">
+          <input type="email" name="email" placeholder="Ваш email" required autocomplete="email">
+        </div>
+        <div class="form-field">
+          <textarea name="comment" rows="3" placeholder="Опишите, какой автомобиль ищете"></textarea>
+        </div>
+
+        <div class="form-msg" id="formMsg"></div>
+
+        <button type="submit" class="btn btn-red form-submit-btn">
+          <i class="fa-solid fa-paper-plane"></i>
+          Отправить заявку
+        </button>
+
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================
+     FOOTER
+====================================================== -->
+<footer class="footer" id="contacts">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-logo">
+        <img src="images/logo.png" alt="PLG TRUST AUTO" />
+      </div>
+      <div class="footer-links">
+        <!-- Номер для звонка: замените tel:+7XXXXXXXXXX при смене номера -->
+        <a href="tel:+79940115120" class="footer-link">
+          <i class="fa-solid fa-phone"></i>
+          8 (994) 011-51-20
+        </a>
+        <!-- Адрес: замените текст при смене офиса -->
+        <span class="footer-link" style="cursor:default;pointer-events:none;">
+          <i class="fa-solid fa-location-dot"></i>
+          ул. Пушкинская, 40, Владивосток
+        </span>
+        <span class="footer-link" style="cursor:default;pointer-events:none;">
+          <i class="fa-solid fa-truck-fast"></i>
+          Россия, доставка по всей стране
+        </span>
+      </div>
+      <div class="footer-social">
+        <a href="#" class="social-btn" title="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+        <a href="#" class="social-btn" title="Telegram"><i class="fa-brands fa-telegram"></i></a>
+        <a href="https://auto.drom.ru/dealer338933/" target="_blank" rel="noopener" class="social-btn" title="Drom.ru"><i class="fa-solid fa-car"></i></a>
+        <a href="https://2gis.ru/vladivostok/firm/70000001102721992" target="_blank" rel="noopener" class="social-btn" title="2ГИС"><i class="fa-solid fa-map-location-dot"></i></a>
+      </div>
+    </div>
+    <div class="footer-divider"></div>
+    <div class="footer-bottom">
+      <span>© 2025 PLG TRUST AUTO. Все права защищены.</span>
+      <span>Импорт автомобилей из Азии</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+
+<!-- Плавающая кнопка связи — логика в js/main.js → initFloatContact() -->
+<div class="float-contact" id="floatContact">
+  <div class="float-menu" id="floatMenu">
+    <!-- WhatsApp: замените номер в href при необходимости -->
+    <a href="https://wa.me/79940115120"
+       target="_blank" rel="noopener"
+       class="float-menu-item float-menu-wa">
+      <i class="fa-brands fa-whatsapp"></i>
+      <span>WhatsApp</span>
+    </a>
+    <!-- Telegram: замените ссылку на t.me/НИК если есть username -->
+    <a href="https://t.me/+79940115120"
+       target="_blank" rel="noopener"
+       class="float-menu-item float-menu-tg">
+      <i class="fa-brands fa-telegram"></i>
+      <span>Telegram</span>
+    </a>
+    <!-- MAX: прямая ссылка на профиль в мессенджере MAX -->
+    <a href="https://max.ru/u/f9LHodD0cOISCTk0DQTRn0xU-4llkYs7sHMbETWTR81H-R7OX7nhIqQWTsE"
+       target="_blank" rel="noopener"
+       class="float-menu-item float-menu-max">
+      <i class="fa-solid fa-mobile-screen-button"></i>
+      <span>MAX</span>
+    </a>
+  </div>
+  <button class="float-btn" id="floatBtn" aria-label="Связаться через мессенджер">
+    <i class="fa-solid fa-comment-dots"></i>
+    <span>Связаться</span>
+  </button>
+</div>
+
+<!-- ========================================================
+     МОДАЛЬНОЕ ОКНО для полноэкранного просмотра фото
+     Работает только на car.html — открывается кликом на главное фото галереи
+     Закрывается кликом на фон, крестик или клавишей Escape
+     ======================================================== -->
+<div class="photo-modal" id="photoModal" aria-modal="true" role="dialog" aria-label="Просмотр фото">
+  <button class="photo-modal-close" id="photoModalClose" aria-label="Закрыть">
+    <i class="fa-solid fa-xmark"></i>
+  </button>
+  <img class="photo-modal-img" id="photoModalImg" src="" alt="Фото автомобиля">
+</div>
+
+</body>
+</html>
